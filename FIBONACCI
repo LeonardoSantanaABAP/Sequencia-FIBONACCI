@@ -1,0 +1,30 @@
+*&---------------------------------------------------------------------*
+*& Report ZABAP_MOOVI
+*&---------------------------------------------------------------------*
+*&
+*&---------------------------------------------------------------------*
+REPORT zabap_moovi.
+
+
+DATA: VL_NUM1 TYPE I,
+      VL_NUM2 TYPE I,
+      VL_SAIDA TYPE STRING.
+
+VL_NUM1 = 0.
+VL_NUM2 = 1.
+
+WHILE VL_NUM1 < 600.
+
+  IF VL_NUM1 EQ 0.
+     VL_SAIDA = VL_NUM1 &&  ',' && VL_NUM2.
+     VL_NUM1  = VL_NUM2.
+
+  ELSE.
+    VL_NUM1 = VL_NUM1 + VL_NUM2.
+    VL_NUM2 = VL_NUM1 - VL_NUM2.
+    VL_SAIDA = VL_SAIDA && ' , ' && VL_NUM2.
+
+  ENDIF.
+ENDWHILE.
+
+WRITE: VL_SAIDA.
